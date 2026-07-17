@@ -66,6 +66,95 @@ function MarkdownText({ text }) {
   );
 }
 
+function Footer() {
+  return (
+    <footer style={{ 
+      backgroundColor: '#ffffff', 
+      borderTop: '1.5px solid rgba(226, 232, 240, 0.8)', 
+      padding: '40px 60px', 
+      fontSize: '13px', 
+      color: '#475569',
+      marginTop: 'auto',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '20px'
+    }}>
+      <div style={{ 
+        display: 'flex', 
+        justifyContent: 'space-between', 
+        flexWrap: 'wrap', 
+        gap: '40px',
+        maxWidth: '1200px',
+        width: '100%',
+        margin: '0 auto'
+      }}>
+        <div style={{ flex: '1 1 300px', textAlign: 'left' }}>
+          <h4 style={{ margin: '0 0 10px 0', color: '#1e3a8a', fontWeight: '800', fontSize: '15px' }}>Smart Subsidy Portal</h4>
+          <p style={{ margin: 0, fontSize: '13px', color: '#64748b', lineHeight: '1.6' }}>
+            An advanced AI-enabled digital services check portal designed to help citizens matching and verifying active national government subsidies and scholarships.
+          </p>
+        </div>
+        
+        <div style={{ flex: '1 1 200px', textAlign: 'left' }}>
+          <h4 style={{ margin: '0 0 10px 0', color: '#1e3a8a', fontWeight: '800', fontSize: '14px' }}>Useful Government Links</h4>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <li>
+              <a href="https://www.india.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'none', fontWeight: '600' }}>
+                National Portal of India
+              </a>
+            </li>
+            <li>
+              <a href="https://www.mygov.in" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'none', fontWeight: '600' }}>
+                MyGov Citizen Engagement
+              </a>
+            </li>
+            <li>
+              <a href="https://dbtbharat.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'none', fontWeight: '600' }}>
+                DBT Bharat Portal
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div style={{ flex: '1 1 200px', textAlign: 'left' }}>
+          <h4 style={{ margin: '0 0 10px 0', color: '#1e3a8a', fontWeight: '800', fontSize: '14px' }}>Scholarships & Agriculture</h4>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <li>
+              <a href="https://scholarships.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'none', fontWeight: '600' }}>
+                National Scholarship Portal
+              </a>
+            </li>
+            <li>
+              <a href="https://www.startupindia.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'none', fontWeight: '600' }}>
+                Startup India Hub
+              </a>
+            </li>
+            <li>
+              <a href="https://pmkisan.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'none', fontWeight: '600' }}>
+                PM-Kisan Nidhi Portal
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div style={{ 
+        borderTop: '1px solid rgba(226, 232, 240, 0.6)', 
+        paddingTop: '20px', 
+        textAlign: 'center', 
+        fontSize: '12px', 
+        color: '#64748b',
+        fontWeight: '600',
+        maxWidth: '1200px',
+        width: '100%',
+        margin: '0 auto'
+      }}>
+        © 2026 Smart Subsidy AI Portal. Managed by Ministry of Electronics & Information Technology, Government of India.
+      </div>
+    </footer>
+  );
+}
+
 function App() {
   // --- PERSISTENCE: Lazy state loader from LocalStorage ---
   const [loggedUser, setLoggedUser] = useState(() => {
@@ -193,7 +282,12 @@ function App() {
     setLoggedUser(null);
   };
 
-  if (!loggedUser) return <Auth setLoggedUser={setLoggedUser} />;
+  if (!loggedUser) return (
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <Auth setLoggedUser={setLoggedUser} />
+      <Footer />
+    </div>
+  );
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -480,6 +574,7 @@ function App() {
           <AdminDashboard />
         )}
       </div>
+      <Footer />
     </div>
   );
 }

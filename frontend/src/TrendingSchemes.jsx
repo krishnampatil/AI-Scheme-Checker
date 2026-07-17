@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Flame, ArrowRight, X, CheckCircle, FileText, UserCheck, HelpCircle } from 'lucide-react';
+import { Flame, ArrowRight, X, CheckCircle, FileText, UserCheck, HelpCircle, Sparkles } from 'lucide-react';
 
 const trendingData = [
   { 
@@ -44,7 +44,7 @@ function TrendingSchemes() {
     <div style={{ marginTop: '50px', marginBottom: '80px', width: '100%', maxWidth: '1100px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
         <Flame color="#ff4d4d" fill="#ff4d4d" size={24} />
-        <h3 style={{ margin: 0, fontSize: '22px', color: '#333' }}>Trending Schemes</h3>
+        <h3 style={{ margin: 0, fontSize: '22px', color: '#1e3a8a', fontWeight: '800' }}>Trending Schemes</h3>
       </div>
 
       {/* Grid of Cards */}
@@ -52,74 +52,125 @@ function TrendingSchemes() {
         {trendingData.map((scheme) => (
           <div 
             key={scheme.id} 
-            onClick={() => setSelectedScheme(scheme)} // 🎯 Set selected scheme on click
+            onClick={() => setSelectedScheme(scheme)} 
             style={{ 
-              backgroundColor: 'white', padding: '20px', borderRadius: '15px', 
-              boxShadow: '0 4px 15px rgba(0,0,0,0.05)', border: '1px solid #eee',
-              transition: 'transform 0.2s', cursor: 'pointer'
+              backgroundColor: 'white', padding: '24px', borderRadius: '15px', 
+              boxShadow: '0 4px 15px rgba(0,0,0,0.03)', border: '1px solid rgba(226, 232, 240, 0.8)',
+              transition: 'all 0.2s', cursor: 'pointer', textAlign: 'left'
             }}
-            onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-5px)'}
-            onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}
+            onMouseOver={(e) => {
+              e.currentTarget.style.transform = 'translateY(-4px)';
+              e.currentTarget.style.boxShadow = '0 8px 24px rgba(15, 23, 42, 0.06)';
+            }}
+            onMouseOut={(e) => {
+              e.currentTarget.style.transform = 'translateY(0)';
+              e.currentTarget.style.boxShadow = '0 4px 15px rgba(0,0,0,0.03)';
+            }}
           >
-            <span style={{ fontSize: '10px', backgroundColor: '#eef2ff', color: '#1a73e8', padding: '4px 10px', borderRadius: '10px', fontWeight: 'bold', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: '10px', backgroundColor: 'rgba(37, 99, 235, 0.08)', color: '#2563eb', padding: '4px 10px', borderRadius: '10px', fontWeight: '800', textTransform: 'uppercase' }}>
               {scheme.cat}
             </span>
-            <h4 style={{ margin: '10px 0', color: '#1a73e8' }}>{scheme.title}</h4>
-            <p style={{ fontSize: '13px', color: '#666', lineHeight: '1.4' }}>{scheme.desc}</p>
-            <div style={{ marginTop: '15px', display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: '#1a73e8', fontWeight: 'bold' }}>
+            <h4 style={{ margin: '12px 0 8px 0', color: '#1e3a8a', fontWeight: '700' }}>{scheme.title}</h4>
+            <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.4', margin: 0 }}>{scheme.desc}</p>
+            <div style={{ marginTop: '15px', display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: '#2563eb', fontWeight: '700' }}>
               View Details <ArrowRight size={14} />
             </div>
           </div>
         ))}
       </div>
 
+      {/* 🎯 SECTOR SHOWCASE SHOWCASE SECTIONS */}
+      <div style={{ marginTop: '60px', textAlign: 'left' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '25px' }}>
+          <Sparkles color="#2563eb" fill="#2563eb" size={22} />
+          <h3 style={{ margin: 0, fontSize: '22px', color: '#1e3a8a', fontWeight: '800' }}>National Focus Sectors</h3>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
+          
+          {/* Agriculture Showcase */}
+          <div className="glass-card" style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(226, 232, 240, 0.8)', backgroundColor: '#fff', transition: 'all 0.25s' }}
+               onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-4px)'}
+               onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}>
+            <img src="/banner_agriculture.png" alt="Indian Agriculture Support" style={{ width: '100%', height: '180px', objectFit: 'cover' }} />
+            <div style={{ padding: '20px' }}>
+              <h4 style={{ margin: '0 0 8px 0', color: '#1e3a8a', fontWeight: '700', fontSize: '16px' }}>Agricultural Subsidies</h4>
+              <p style={{ margin: 0, fontSize: '13px', color: '#64748b', lineHeight: '1.5' }}>Empowering farmers with smart agricultural subsidies, land utility funds, and machinery financial assistance.</p>
+            </div>
+          </div>
+
+          {/* Education Showcase */}
+          <div className="glass-card" style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(226, 232, 240, 0.8)', backgroundColor: '#fff', transition: 'all 0.25s' }}
+               onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-4px)'}
+               onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}>
+            <img src="/banner_education.png" alt="Education Scholarships" style={{ width: '100%', height: '180px', objectFit: 'cover' }} />
+            <div style={{ padding: '20px' }}>
+              <h4 style={{ margin: '0 0 8px 0', color: '#1e3a8a', fontWeight: '700', fontSize: '16px' }}>Educational Scholarships</h4>
+              <p style={{ margin: 0, fontSize: '13px', color: '#64748b', lineHeight: '1.5' }}>Guiding students to national merit scholarship programs, fee waivers, and digital education grants.</p>
+            </div>
+          </div>
+
+          {/* Startup Showcase */}
+          <div className="glass-card" style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(226, 232, 240, 0.8)', backgroundColor: '#fff', transition: 'all 0.25s' }}
+               onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-4px)'}
+               onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}>
+            <img src="/banner_startup.png" alt="Startup India Innovation" style={{ width: '100%', height: '180px', objectFit: 'cover' }} />
+            <div style={{ padding: '20px' }}>
+              <h4 style={{ margin: '0 0 8px 0', color: '#1e3a8a', fontWeight: '700', fontSize: '16px' }}>Startup India Seed Funding</h4>
+              <p style={{ margin: 0, fontSize: '13px', color: '#64748b', lineHeight: '1.5' }}>Connecting new ventures to early-stage capital funding, DPIIT certifications, and incubation benefits.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
       {/* 🎯 DETAIL MODAL */}
       {selectedScheme && (
         <div style={{
           position: 'fixed', top: 0, left: 0, width: '100%', height: '100%',
-          backgroundColor: 'rgba(0,0,0,0.6)', display: 'flex', justifyContent: 'center',
-          alignItems: 'center', zIndex: 1000, padding: '20px'
+          backgroundColor: 'rgba(15,23,42,0.6)', backdropFilter: 'blur(4px)', display: 'flex', justifyContent: 'center',
+          alignItems: 'center', zIndex: 2000, padding: '20px'
         }}>
-          <div style={{
+          <div className="glass-card" style={{
             backgroundColor: 'white', width: '100%', maxWidth: '700px',
             borderRadius: '20px', padding: '30px', position: 'relative',
-            maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 10px 30px rgba(0,0,0,0.2)'
+            maxHeight: '90vh', overflowY: 'auto', border: '1px solid rgba(226, 232, 240, 0.8)'
           }}>
             <button 
               onClick={() => setSelectedScheme(null)}
-              style={{ position: 'absolute', right: '20px', top: '20px', border: 'none', background: 'none', cursor: 'pointer', color: '#666' }}
+              style={{ position: 'absolute', right: '20px', top: '20px', border: 'none', background: 'none', cursor: 'pointer', color: '#64748b' }}
             >
               <X size={24} />
             </button>
 
-            <span style={{ fontSize: '12px', backgroundColor: '#eef2ff', color: '#1a73e8', padding: '5px 15px', borderRadius: '10px', fontWeight: 'bold' }}>
+            <span style={{ fontSize: '12px', backgroundColor: 'rgba(37, 99, 235, 0.08)', color: '#2563eb', padding: '5px 15px', borderRadius: '10px', fontWeight: '700' }}>
               {selectedScheme.cat}
             </span>
-            <h2 style={{ color: '#1a73e8', marginTop: '15px', fontSize: '28px' }}>{selectedScheme.title}</h2>
-            <p style={{ color: '#555', fontSize: '16px', lineHeight: '1.6', marginBottom: '25px' }}>{selectedScheme.details}</p>
+            <h2 style={{ color: '#1e3a8a', marginTop: '15px', fontSize: '26px', fontWeight: '800' }}>{selectedScheme.title}</h2>
+            <p style={{ color: '#475569', fontSize: '15px', lineHeight: '1.6', marginBottom: '25px', fontWeight: '500' }}>{selectedScheme.details}</p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
               <div>
-                <h5 style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#333' }}><CheckCircle size={18} color="green" /> Benefits</h5>
-                <p style={{ fontSize: '14px', color: '#666' }}>{selectedScheme.benefits}</p>
+                <h5 style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#1e3a8a', fontWeight: '700', margin: '0 0 6px 0' }}><CheckCircle size={18} color="#10b981" /> Benefits</h5>
+                <p style={{ fontSize: '13px', color: '#64748b', margin: 0, lineHeight: '1.5' }}>{selectedScheme.benefits}</p>
               </div>
               <div>
-                <h5 style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#333' }}><UserCheck size={18} color="#1a73e8" /> Eligibility</h5>
-                <p style={{ fontSize: '14px', color: '#666' }}>{selectedScheme.eligibility}</p>
+                <h5 style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#1e3a8a', fontWeight: '700', margin: '0 0 6px 0' }}><UserCheck size={18} color="#2563eb" /> Eligibility</h5>
+                <p style={{ fontSize: '13px', color: '#64748b', margin: 0, lineHeight: '1.5' }}>{selectedScheme.eligibility}</p>
               </div>
               <div>
-                <h5 style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#333' }}><HelpCircle size={18} color="orange" /> Process</h5>
-                <p style={{ fontSize: '14px', color: '#666' }}>{selectedScheme.process}</p>
+                <h5 style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#1e3a8a', fontWeight: '700', margin: '0 0 6px 0' }}><HelpCircle size={18} color="#f59e0b" /> Process</h5>
+                <p style={{ fontSize: '13px', color: '#64748b', margin: 0, lineHeight: '1.5' }}>{selectedScheme.process}</p>
               </div>
               <div>
-                <h5 style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#333' }}><FileText size={18} color="red" /> Documents</h5>
-                <p style={{ fontSize: '14px', color: '#666' }}>{selectedScheme.documents}</p>
+                <h5 style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#1e3a8a', fontWeight: '700', margin: '0 0 6px 0' }}><FileText size={18} color="#ef4444" /> Documents</h5>
+                <p style={{ fontSize: '13px', color: '#64748b', margin: 0, lineHeight: '1.5' }}>{selectedScheme.documents}</p>
               </div>
             </div>
 
             <button 
               onClick={() => setSelectedScheme(null)}
-              style={{ width: '100%', marginTop: '30px', padding: '12px', backgroundColor: '#1a73e8', color: 'white', border: 'none', borderRadius: '10px', fontWeight: 'bold', cursor: 'pointer' }}
+              className="gradient-btn"
+              style={{ width: '100%', marginTop: '30px', padding: '12px', color: 'white', border: 'none', borderRadius: '10px', fontWeight: '700', cursor: 'pointer', fontSize: '14px' }}
             >
               Close Details
             </button>

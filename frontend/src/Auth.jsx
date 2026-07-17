@@ -213,19 +213,6 @@ function Auth({ setLoggedUser }) {
           <TrendingSchemes />
         </center>
       </div>
-
-      {/* --- FOOTER --- */}
-      <footer style={{ 
-        backgroundColor: '#ffffff', 
-        borderTop: '1px solid rgba(226, 232, 240, 0.8)', 
-        padding: '30px 60px', 
-        textAlign: 'center', 
-        fontSize: '12px', 
-        color: '#64748b',
-        fontWeight: '600'
-      }}>
-        © 2026 Smart Subsidy AI Portal. Managed by Ministry of Electronics & Information Technology.
-      </footer>
     </div>
   );
 }
